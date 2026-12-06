@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={47-Image Physical Memory Corpus Manifest (ITNG 2027)},
+  pdfauthor={Nouman Ilyas et al.}
+}
+
+\pagestyle{empty}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Complete Stratification of the 47 Physical Memory Dump Corpus}\\[4pt]
+{\small Supplementary Artifact for \emph{Dual-Baseline Memory Forensics: Rapid Triage of DLL Hijacking and Executable Anomalies via In-Memory Pre-Filtering and Threat Intelligence} (ITNG 2027, Submission 5285)}\\[2pt]
+{\footnotesize Verified Total Corpus Volume: \textbf{72.31 GiB} (77,637,066,600 bytes / 77.64 GB decimal) across 47 Images (13 Benign, 34 Malicious)}
+\end{center}
+
+\vspace{4pt}
+\footnotesize
+\begin{longtable}{@{}>{\bfseries}l >{\ttfamily\raggedright\arraybackslash}p{7.7cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.1cm} r >{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+ID & {\normalfont\bfseries Memory Image Filename} & Provenance / Category & Target Operating System & Acquisition Method & Size (GiB) & Ground Truth \& Triage Scope \\
+\midrule
+\endfirsthead
+\multicolumn{7}{r}{\emph{(Continued from previous page)}}\\
+\toprule
+ID & {\normalfont\bfseries Memory Image Filename} & Provenance / Category & Target Operating System & Acquisition Method & Size (GiB) & Ground Truth \& Triage Scope \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\emph{(Continued on next page)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+D01 & \nolinkurl{dfrws2016ram.raw} & Downloaded / Benchmark & Windows 8.1 x64 & Raw Capture & 0.90 & Benign Reference (DFRWS 2016) \\
+D02 & \nolinkurl{stuxnet.vmem} & Downloaded / Benchmark & Windows XP SP3 x86 & VMware Snapshot & 0.50 & Malicious (Pre-Flight Excluded: XP) \\
+D03 & \nolinkurl{AsyncRAT_Win10.mem} & Downloaded / Threat & Windows 10 x64 & Live Dump & 2.00 & Malicious Threat (EXE / Injection) \\
+D04 & \nolinkurl{Attack2_process_Injection_NimPlantv2malware.mem} & Downloaded / Injection & Windows 10 x64 & Live Dump & 5.00 & Malicious Threat (Process Injection) \\
+D05 & \nolinkurl{Challenge-NotchItUp.raw} & Downloaded / CTF & Windows 7 SP1 x86 & Raw Capture & 1.50 & Malicious Threat (DLL / EXE Triage) \\
+D06 & \nolinkurl{CobaltStrike_Injection_2.mem} & Downloaded / Beacon & Windows 10 x64 & Live Dump & 6.28 & Malicious Threat (Beacon Injection) \\
+D07 & \nolinkurl{ColbaltStrike_memdump.mem} & Downloaded / Implant & Windows 10 x64 & Live Dump & 2.00 & Malicious Threat (DLL / EXE Triage) \\
+D08 & \texttt{Houseplant CTF 2020imagery.raw} & Downloaded / CTF & Windows 7 x64 & Raw Capture & 2.00 & Malicious Threat (Memory Challenge) \\
+D09 & \nolinkurl{MasonRATmemdump.mem} & Downloaded / RAT & Windows 10 x64 & Live Dump & 5.00 & Malicious Threat (Case Study / RWX) \\
+D10 & \texttt{PSExec.py Activity\_Win2012\_clean.mem} & Downloaded / Red Team & Windows Server 2012 & Live Dump & 0.50 & Malicious Threat (Impacket Activity) \\
+D11 & \nolinkurl{w10E-ART-memory.raw} & Atomic Red Team & Windows 10 Ent. x64 & Raw Capture & 2.13 & Malicious Threat (Case Study 1: T1055.001) \\
+D12 & \nolinkurl{wannacry.raw} & Downloaded / Ransomware & Windows 7 SP1 x86 & Raw Capture & 0.50 & Malicious Threat (Case Study 2: Cross-OS) \\
+D13 & \nolinkurl{Win10_Unknown.mem} & Downloaded / Incident & Windows 10 x64 & Live Dump & 7.00 & Malicious Threat (Incident Triage) \\
+\midrule
+G01 & \nolinkurl{Clean_njRAT.dmp} & Generated / Clean VM & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Benign Control (Clean VM Snapshot) \\
+G02 & \nolinkurl{DESKTOP-BHAU49S-20261005-092145.dmp} & Generated / Clean VM & Windows 10 x64 & DumpIt Live Capture & 1.00 & Benign Control (Clean VM Snapshot) \\
+G03 & \nolinkurl{DESKTOP-FP0CBD7-20260923-090410.dmp} & Generated / Clean VM & Windows 10 x64 & DumpIt Live Capture & 1.00 & Benign Control (Clean VM Snapshot) \\
+G04 & \nolinkurl{ShadowHammer_CLEAN.dmp} & Generated / Clean VM & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Benign Control (Clean VM Snapshot) \\
+G05 & \nolinkurl{Shylock_Clean.dmp} & Generated / Clean VM & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Benign Control (Clean VM Snapshot) \\
+G06 & \nolinkurl{TrojanCovter_CLEAN_11.dmp} & Generated / Clean VM & Windows 11 vTPM x64 & VMware (\texttt{vmss2core}*) & 1.00 & Benign Control (Clean Win11 vTPM) \\
+G07 & \nolinkurl{Poweliks_11.dmp} & Generated / Clean VM & Windows 11 vTPM x64 & VMware (\texttt{vmss2core}*) & 1.00 & Benign Control (Clean Win11 vTPM) \\
+G08 & \nolinkurl{URLSnif_WikiLoader_DESKTOP-BHAU49S-20261005-102354.dmp} & Generated / Clean VM & Windows 10 x64 & DumpIt Live Capture & 1.00 & Benign Control (Clean VM Snapshot) \\
+G09 & \nolinkurl{PlugXzoo.dmp} (Clean Baseline) & Generated / Clean VM & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Benign Control (Clean VM Snapshot) \\
+G10 & \nolinkurl{AgentTesla.dmp} (Clean Baseline) & Generated / Clean VM & Windows 10 x64 & VMware (\texttt{vmss2core}) & 2.00 & Benign Control (Clean VM Snapshot) \\
+G11 & \nolinkurl{Emotet-NimarOS.vmem} & Generated / Clean VM & Windows 10 x64 & VMware \texttt{.vmem} & 1.00 & Benign Control (Clean VM Snapshot) \\
+G12 & \nolinkurl{PlugX.vmem} & Generated / Clean VM & Windows 10 x64 & VMware \texttt{.vmem} & 1.00 & Benign Control (Clean VM Snapshot) \\
+\midrule
+M01 & \nolinkurl{ACRStealer_LummaStelaer_ValleyRAT_DESKTOP-TEQHNA3-20261006-093241.dmp} & Generated / MalwareBazaar & Windows 10 x64 & DumpIt Live Capture & 1.00 & Malicious Threat (Infostealer / RAT) \\
+M02 & BumbleBee.dmp & Generated / MalwareBazaar & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Loader Detonation) \\
+M03 & DarkME\_hydra.dmp & Generated / MalwareBazaar & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Malware Detonation) \\
+M04 & Emotet-6217dc5a.dmp & Generated / MalwareBazaar & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Loader Detonation) \\
+M05 & LokiBot.dmp & Generated / MalwareBazaar & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Infostealer) \\
+M06 & PikaBot\_DESKTOP-5NGUJT2-20260924-053038.dmp & Generated / MalwareBazaar & Windows 10 x64 & DumpIt Live Capture & 1.00 & Malicious Threat (Loader Detonation) \\
+M07 & VIDAR\_DESKTOP-FP0CBD7-20260923-101607.dmp & Generated / MalwareBazaar & Windows 10 x64 & DumpIt Live Capture & 1.00 & Malicious Threat (Infostealer) \\
+M08 & LokiBot\_DumpIT\_DESKTOP-BS7LM2J-20261005-080504.dmp & Generated / MalwareBazaar & Windows 10 x64 & DumpIt Live Capture & 1.00 & Malicious Threat (Infostealer) \\
+M09 & PlugX-8e06cb49.vmem & Generated / MalwareBazaar & Windows 10 x64 & VMware \texttt{.vmem} & 1.00 & Malicious Threat (PlugX Detonation) \\
+M10 & URSnif\_WikiLoader\_DESKTOP-BHAU49S-20261006-052012.dmp & Generated / MalwareBazaar & Windows 10 x64 & DumpIt Live Capture & 1.00 & Malicious Threat (Banking / Loader) \\
+\midrule
+Z01 & DarkHydrus.dmp & Generated / TheZoo APT & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (APT / EXE Triage) \\
+Z02 & njRAT.dmp & Generated / TheZoo Crimeware & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Case Study 3: RAT) \\
+Z03 & AgentTesla.dmp (Infected) & Generated / TheZoo Keylogger & Windows 10 x64 & VMware (\texttt{vmss2core}) & 2.00 & Malicious Threat (Keylogger) \\
+Z04 & Dyre.dmp & Generated / TheZoo Trojan & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Banking Trojan) \\
+Z05 & MustangPanda.dmp & Generated / TheZoo APT & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (APT Detonation) \\
+Z06 & PlugXzoo.dmp (Infected) & Generated / TheZoo APT & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (PlugX Detonation) \\
+Z07 & Poweliks.dmp & Generated / TheZoo Fileless & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Fileless Malware) \\
+Z08 & shadowblue\_hammer\_acr.dmp & Generated / TheZoo APT & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (APT Detonation) \\
+Z09 & ShyLock\_SofacyCarberp.dmp & Generated / TheZoo Trojan & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (Banking Trojan) \\
+Z10 & TrojanCovter.dmp & Generated / TheZoo ClickFraud & Windows 11 vTPM x64 & VMware (\texttt{vmss2core}*) & 1.00 & Malicious Threat (Win11 vTPM) \\
+Z11 & Turla.dmp & Generated / TheZoo APT & Windows 10 x64 & VMware (\texttt{vmss2core}) & 2.00 & Malicious Threat (APT Detonation) \\
+Z12 & Zeus\_GameOver.dmp & Generated / TheZoo Botnet & Windows 10 x64 & VMware (\texttt{vmss2core}) & 1.00 & Malicious Threat (P2P Botnet) \\
+\midrule
+\textbf{Total} & \textbf{47 Physical Memory Images} & \textbf{13 DL / 12 Clean / 22 Detonated} & \textbf{Win XP / 7 / 8.1 / 10 / 11 / 2012} & \textbf{vmss2core / DumpIt / Raw} & \textbf{72.31} & \textbf{13 Benign / 34 Malicious (46 Active)} \\
+\end{longtable}
+
+\vspace{4pt}
+\noindent\scriptsize\textbf{Corpus Construction \& Acquisition Notes:}
+(1) Laboratory images (\texttt{G01--G12}, \texttt{M01--M10}, \texttt{Z01--Z12}) were generated inside isolated VMware virtual machines. Samples from MalwareBazaar and theZoo were detonated in guest VMs and captured either via VMware hypervisor snapshots converted to linear dumps using VMware \texttt{vmss2core} (*decrypted for Win11 vTPM guests) or via in-guest live acquisition using \texttt{DumpIt}.
+(2) Image \texttt{D02} (\texttt{stuxnet.vmem}) is a Windows XP SP3 x86 dump that the framework automatically flags and skips during pre-flight compatibility validation because Volatility~3 lacks ISF symbol support for Windows XP, leaving 46 modern Windows images (71.81 GiB) for active triage.
+(3) Full filename for \texttt{M01}: \nolinkurl{ACRStealer_LummaStelaer_ValleyRAT_DESKTOP-TEQHNA3-20261006-093241.dmp}.
+(4) Sizes are reported in binary gibibytes ($\mathrm{GiB} = 2^{30}$ bytes) matching exact file byte counts; total corpus size is 72.31 GiB (77,637,066,600 bytes / 77.64 GB decimal).
+
+\end{document}
